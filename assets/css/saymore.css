@@ -336,7 +336,7 @@ body:has(.saymore) .footer { font-size: 12px; }
 @media (max-width: 640px) {
   body:has(.saymore) { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   body:has(.saymore) .header-nav .skin-picker { margin-left: auto; }
-  body:has(.saymore) #menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border-radius: 0; background: var(--entry); border-top: var(--sk-ctl-bw) solid var(--border); padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.saymore) #menu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 0; border-radius: 0; background: var(--entry); border-top: var(--sk-ctl-bw) solid var(--border); padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
   body:has(.saymore) #menu a { font-size: 11px; color: var(--secondary); }
   body:has(.saymore) #menu a span { display: grid; justify-items: center; gap: 2px; padding: 3px 0; }
   body:has(.saymore) #menu .active { background: none; color: var(--primary); }
@@ -478,3 +478,34 @@ body:has(.saymore) .top-link svg { width: 100%; height: 100%; }
 .sm-write li { margin: 8px 0; line-height: 1.6; }
 .sm-write pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--entry); font-size: 14px; line-height: 1.55; margin: 0; }
 .sm-write pre code { background: none; padding: 0; font-size: inherit; }
+
+/* /saymore/verbs/ — 기본 동사 100 reader */
+.sm-verbs-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; position: sticky; top: 0; z-index: 2; background: var(--theme); border-bottom: 1px solid var(--border); scroll-margin-top: 0; }
+.sm-verbs-bar select { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 15px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--entry); color: var(--primary); }
+.sm-verbs-bar button { border: 1px solid var(--border); border-radius: 6px; background: var(--entry); color: var(--sm-accent); padding: 8px 14px; font: inherit; font-size: 16px; cursor: pointer; }
+.sm-verbs-bar button:disabled { opacity: .4; cursor: default; }
+.sm-verbs-toggle { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
+.sm-verbs-status { font-size: 13px; color: var(--secondary); min-height: 1.4em; margin: 6px 0 0; }
+.sm-verbs-head { padding: 18px 0 8px; }
+.sm-verbs-head .sm-eyebrow { margin: 0; }
+.sm-verbs-verb { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.03em; margin: 0 0 6px; }
+.sm-verbs-point, .sm-verbs-note { background: var(--sm-wash); border-left: 3px solid var(--sm-accent); padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 15px; margin: 8px 0 14px; }
+.sm-verbs-pattern { font-weight: 650; font-size: 15px; margin: 4px 0; }
+.sm-verbs-section { border-top: 1px solid var(--border); margin-top: 22px; padding-top: 14px; }
+.sm-verbs-section > h2 { font-size: 16px; color: var(--secondary); margin: 0 0 6px; }
+.sm-verbs-dialog { padding: 6px 0 10px; }
+.sm-verbs-dialog + .sm-verbs-dialog { border-top: 1px dashed var(--border); }
+.sm-verbs-num { font-size: 13px; color: var(--secondary); margin: 4px 0 0; }
+.sm-verbs-line { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 9px 0; }
+.sm-verbs-line + .sm-verbs-line { border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+.saymore button.sm-verbs-play { border: 1px solid var(--border); background: var(--entry); color: var(--sm-accent); border-radius: 999px; width: 34px; height: 34px; padding: 0; font-size: 12px; cursor: pointer; margin-top: 2px; }
+.sm-verbs-text { display: flex; flex-direction: column; white-space: pre-line; }
+.sm-verbs-who { font-size: 12px; color: var(--sm-accent); }
+.sm-verbs-en { font-size: 18px; line-height: 1.55; word-break: normal; }
+.sm-verbs-en mark { background: var(--sm-mark); color: var(--sm-mark-ink); padding: 0 2px; border-radius: 3px; }
+.sm-verbs-ko { font-size: 14px; color: var(--secondary); line-height: 1.6; }
+.sm-verbs-gloss { font-size: 12px; color: var(--secondary); }
+.sm-verbs-key .sm-verbs-en { font-size: 22px; font-weight: 650; }
+.is-hidden-ko .sm-verbs-line { cursor: pointer; }
+.is-hidden-ko .sm-verbs-line:not(.is-open) .sm-verbs-ko, .is-hidden-ko .sm-verbs-line:not(.is-open) .sm-verbs-gloss { visibility: hidden; }
+@media (max-width: 520px) { .sm-verbs-en { font-size: 17px; } .sm-verbs-key .sm-verbs-en { font-size: 20px; } }

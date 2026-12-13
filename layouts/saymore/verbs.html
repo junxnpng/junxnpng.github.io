@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="saymore sm-verbs" lang="ko" data-verbs>
+  <nav class="sm-breadcrumb" aria-label="학습 경로"><a href="{{ "" | relURL }}">Say More</a><span aria-hidden="true">/</span><span>기본 동사 100</span></nav>
+  <header class="sm-page-header">
+    <p class="sm-eyebrow">READING · 100 BASIC VERBS</p>
+    <h1>기본 동사 100</h1>
+    <p class="sm-lead">하루에 동사 쓰임 하나. 예문과 대화를 소리 내어 읽고, 한국어를 가린 채 영어를 떠올려 보세요.</p>
+  </header>
+  <section class="sm-verbs-bar" aria-label="DAY 고르기">
+    <button type="button" data-verbs-prev aria-label="이전 DAY">←</button>
+    <label class="sm-sr-only" for="verbs-day">DAY</label>
+    <select id="verbs-day" data-verbs-day disabled><option>불러오는 중…</option></select>
+    <button type="button" data-verbs-next aria-label="다음 DAY">→</button>
+    <label class="sm-verbs-toggle"><input type="checkbox" data-verbs-hide> 한국어 가리기</label>
+  </section>
+  <p class="sm-verbs-status" data-verbs-status role="status" aria-live="polite"></p>
+  <div data-verbs-body></div>
+  <p class="sm-footnote">문장 옆 ▶를 누르면 기기의 미국식 합성 음성으로 읽어요. 한국어를 가리면 문장을 눌러 하나씩 확인해요. 고른 DAY와 가리기 설정은 이 브라우저에만 저장돼요.</p>
+</article>
+{{ $script := resources.Get "js/saymore-verbs.js" | minify | fingerprint }}
+{{ $data := resources.Get "saymore/verbs.json" | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" data-src="{{ $data.RelPermalink }}"></script>
+{{ end }}

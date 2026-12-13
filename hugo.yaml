@@ -32,6 +32,7 @@ menu:
     - {name: 형태, url: /saymore/forms/, weight: 25, pre: '<b class="sm-tab-glyph" aria-hidden="true">-ed</b>'}
     - {name: 문장, url: /saymore/order/, weight: 30, pre: '<b class="sm-tab-glyph" aria-hidden="true">S·V</b>'}
     - {name: 업무, url: /saymore/work/, weight: 32, pre: '<b class="sm-tab-glyph" aria-hidden="true">job</b>'}
+    - {name: 동사, url: /saymore/verbs/, weight: 34, pre: '<b class="sm-tab-glyph" aria-hidden="true">get</b>'}
     - {name: 쓰기, url: /saymore/write/, weight: 35, pre: '<b class="sm-tab-glyph" aria-hidden="true">✎</b>'}
 
 params:
